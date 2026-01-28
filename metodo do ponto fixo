@@ -1,0 +1,33 @@
+// metodo do ponto fixo
+#include <iostream>
+#include <cmath>
+
+using namespace std;
+
+int main() {
+    int itmax = 50;
+    double tol = 0.005;
+    double dif = 1.0;
+    double x0 = 1.0, xi, xi0;
+
+    xi = x0;
+
+    cout << "Iter | xi       | Diferenca";
+
+    for (int i = 0; i < itmax; i++) {
+        xi0 = xi;
+
+        xi = sqrt(3 * xi0 + 1);
+
+        dif = abs(xi - xi0);
+
+        cout << "\n" << i << "   | " << xi << " | " << dif;
+
+        if (dif < tol) {
+            cout << "  <- convergiu";
+            break;
+        }
+    }
+
+    return 0;
+}
